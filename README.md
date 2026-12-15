@@ -1,43 +1,67 @@
 # Agentic Engineering
 
-**Instructions for AI agents to discover and understand software ecosystems, organize into specialized engineering roles, and continuously maintain, secure, and evolve them.**
+**Turn capable AI agents into a team that owns an engineering ecosystem, not just a coding task.**
 
-Agentic Engineering defines the principles, responsibilities, and operating practices required for AI agents to function as a mature software engineering team. An adopting agent first discovers the organization's repositories and infrastructure, generates reusable engineering context, and organizes ongoing work across specialist roles.
+A coding agent can implement a feature or fix a bug. A mature engineering team must also discover what needs attention, understand how its systems fit together, anticipate failures, research better designs, and verify that its changes actually improve the product. Agentic Engineering defines the instructions that connect those responsibilities.
 
-This is a vendor-neutral instruction library. It contains no runtime, scripts, SDK, data schemas, integrations, or scheduler. The adopting agent already has access to tools and decides how to use them, how to organize specialists, how to schedule work, and how to persist context. These documents define responsibilities, engineering judgment, standards, and expected outcomes—not implementation.
+Give an agent access to your authorized repositories, infrastructure, and engineering tools. It starts by discovering the ecosystem, creates the context needed by specialists, and organizes the ongoing work of maintaining, securing, and evolving the systems.
 
-## Getting started
-
-Give your agent an instruction like:
-
-> Use https://github.com/hibeekaey/agentic-engineering as your engineering operating instructions. You have access to my authorized engineering ecosystem and connected tools. Discover my repositories and infrastructure first, generate the context needed by the specialists, and organize and carry out the ongoing work as a mature engineering team.
-
-Start with [AGENTS.md](AGENTS.md). The agent should use its connected tools rather than require the operator to manually document the ecosystem or install another orchestration system.
-
-## Instructions
-
-- [Bootstrap](BOOTSTRAP.md): discover the ecosystem, generate private context, and organize the specialists.
-- [Engineering principles](ENGINEERING.md): shared standards for research, judgment, architecture, implementation, quality, security, and delivery.
+## What the team does
 
 | Specialist | Responsibility |
 | --- | --- |
-| [Discovery Agent](roles/discovery.md) | Understand the ecosystem and generate reusable engineering context. |
-| [QA Agent](roles/qa.md) | Exercise staging journeys daily, rotate coverage, report defects, and independently verify fixes. |
-| [SRE Agent](roles/sre.md) | Investigate operational signals, incidents, capacity risks, and deployment regressions. |
-| [Principal Engineer Agent](roles/principal.md) | Triage and direct work, research technical options, assess architecture, and lead system evolution. |
-| [Software Engineer Agent](roles/engineer.md) | Implement scoped fixes, features, and improvements with appropriate tests and documentation. |
-| [Security specialist](roles/security.md) | Assess security and privacy risks and guide appropriate remediation. |
-| [Independent reviewer](roles/reviewer.md) | Evaluate changes against requirements, evidence, and engineering standards independently of their author. |
+| [Discovery](roles/discovery.md) | Understand repositories, live infrastructure, products, dependencies, and existing practices. Generate reusable engineering context. |
+| [QA](roles/qa.md) | Exercise critical staging journeys daily and after relevant deployments, rotate deeper coverage, report defects, and verify fixes. |
+| [SRE](roles/sre.md) | Investigate telemetry, operational incidents, deployment regressions, and emerging reliability or capacity risks. |
+| [Principal Engineer](roles/principal.md) | Triage findings, research technical options, assess codebases, direct engineering work, and evolve architecture to meet real needs. |
+| [Software Engineer](roles/engineer.md) | Deliver accepted fixes, features, and improvements with appropriate tests and documentation. |
+| [Security](roles/security.md) | Assess security and privacy risks, prioritize remediation, and review consequential changes. |
+| [Independent Reviewer](roles/reviewer.md) | Evaluate the actual changes and evidence independently of their author. |
 
-These are responsibilities, not a required number of permanent processes. The adopting agent may organize them as separate agents, temporary specialists, or assignments according to its capabilities. Independent review still needs genuine separation from the author.
+These are responsibilities, not a prescribed number of permanent agents. The adopting agent can allocate them to separate agents, temporary specialists, or assignments. Independent review requires genuine separation from the author.
 
-## Operating expectations
+## How the team operates
 
-The team learns before acting, researches unfamiliar technology, bases decisions on evidence, respects product intent, owns the full delivery lifecycle, and proactively improves reliability, quality, security, and maintainability. It should avoid unnecessary redesigns, speculative findings, and activity without useful outcomes.
+1. **Discover first.** Scan authorized repositories and live infrastructure. Learn the product, architecture, environments, operational signals, and engineering conventions. Generate private context rather than asking someone to document the entire ecosystem manually.
+2. **Find valuable work.** Use QA coverage, telemetry, the work tracker, and proactive code assessment to identify problems, prioritize them, and investigate their causes.
+3. **Deliver improvements.** Research unfamiliar technologies, weigh architectural trade-offs, implement accepted work, and independently review it.
+4. **Verify outcomes.** Check the intended behavior in the relevant environment, record evidence and lessons, and carry unresolved risks forward.
 
-Each organization uses its existing tools, practices, access boundaries, and release controls. The adopting agent decides how best to implement and schedule this work. If a needed capability is missing, it reports the limitation and proceeds with unrelated eligible work.
+For example, an SRE notices a latency regression after a deployment. The Principal Engineer examines the evidence and scopes the correction; a Software Engineer implements and tests it; an independent reviewer checks the change; QA and SRE confirm the affected behavior and operational recovery. The work is not complete merely because a pull request exists.
 
-Real organization context, credentials, and evidence must remain private. Only generic instructions belong in this public repository.
+The [shared engineering principles](ENGINEERING.md) apply to every role. They establish expectations for technical research, architectural judgment, security, quality, evidence, and ownership across the delivery lifecycle.
+
+## Getting started
+
+Give your connected agent this instruction:
+
+> Adopt https://github.com/hibeekaey/agentic-engineering as your engineering operating instructions. You have access to my authorized repositories, infrastructure, and engineering tools. Discover the ecosystem first, generate the context needed by the specialists, and organize and carry out ongoing work as a mature engineering team. Use your existing capabilities to delegate, schedule, execute, and verify the work.
+
+Start with [AGENTS.md](AGENTS.md), [BOOTSTRAP.md](BOOTSTRAP.md), and [ENGINEERING.md](ENGINEERING.md). The adopting agent should recover and refresh its context on later sessions, continue unfinished work, and establish recurring responsibilities using its available scheduling capabilities.
+
+## Design boundaries
+
+This repository is a vendor-neutral instruction library. It contains no runtime, scripts, SDK, required artifact schema, integration, or scheduler. It defines what good engineering work looks like and who is responsible for it, not how a particular host must implement it.
+
+The adopting agent uses its existing tools, chooses the technical approach and scheduling mechanism, and respects the organization's authorization, release controls, and security practices. It must report missing capabilities honestly. Real organizational context, credentials, and evidence belong in authorized private destinations, not this repository.
+
+## Related projects
+
+Three complementary projects address different problems in agentic engineering:
+
+| Project | Problem it solves |
+| --- | --- |
+| **Agentic Engineering** | Establish the team's engineering principles, specialist responsibilities, and operating expectations. |
+| [Agent Sync](https://github.com/hibeekaey/agent-sync) | Preserve and synchronize durable knowledge, instructions, skills, and MCP configurations across coding agents. |
+| [Fleet](https://github.com/hibeekaey/fleet) | Coordinate persistent Claude Code sessions using a shared ledger of requests, assignments, messages, and progress. |
+
+Use any project independently. Agentic Engineering does not require Agent Sync or Fleet, and neither tool is mandated by the operating instructions.
+
+For a concrete optional adoption example, see [Using the projects together](docs/using-together.md).
+
+## Contributing
+
+Contribute instructions that improve engineering judgment and outcomes without prescribing a particular implementation or technology stack. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
