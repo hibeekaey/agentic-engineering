@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ecosystem_id": "sample-ecosystem",
+  "timezone": "UTC",
+  "scopes": [
+    {
+      "id": "source-main",
+      "kind": "source",
+      "provider": "github",
+      "locator": "example-org"
+    },
+    {
+      "id": "infra-main",
+      "kind": "infrastructure",
+      "provider": "kubernetes",
+      "locator": "context:example-cluster/namespace:staging"
+    }
+  ],
+  "authority": {
+    "reference": "synthetic-demo-policy",
+    "allowed_actions": [
+      "discover.read",
+      "context.write_private",
+      "missions.prepare",
+      "specialists.launch_read_only"
+    ]
+  },
+  "launch": {
+    "auto_start": false,
+    "max_workers": 2
+  },
+  "limits": {
+    "job_minutes": 30
+  }
+}

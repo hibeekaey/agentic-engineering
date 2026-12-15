@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "run": {
+    "id": "demo-scan-001",
+    "observed_at": "2026-01-01T00:00:00Z",
+    "data_class": "synthetic"
+  },
+  "resources": [
+    {
+      "id": "repository:github.com/example-org/sample-api",
+      "scope_id": "source-main",
+      "kind": "repository",
+      "name": "sample-api",
+      "locator": "https://github.com/example-org/sample-api",
+      "evidence_ids": [
+        "ev-repo",
+        "ev-docs"
+      ],
+      "attributes": {
+        "revision": "synthetic-revision-001",
+        "manifest_refs": [
+          "pyproject.toml"
+        ],
+        "commands": {
+          "test": "python3 -m unittest discover -s tests"
+        },
+        "source_state": "synthetic"
+      }
+    },
+    {
+      "id": "infrastructure:kubernetes/example-cluster/staging/sample-api",
+      "scope_id": "infra-main",
+      "kind": "infrastructure",
+      "name": "sample-api",
+      "locator": "kubernetes://example-cluster/staging/deployment/sample-api",
+      "evidence_ids": [
+        "ev-infra"
+      ],
+      "attributes": {
+        "environment": "staging",
+        "image": "registry.example.invalid/sample-api:demo",
+        "source_state": "synthetic"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source_id": "repository:github.com/example-org/sample-api",
+      "target_id": "infrastructure:kubernetes/example-cluster/staging/sample-api",
+      "kind": "deploys_to",
+      "status": "inferred",
+      "evidence_ids": [
+        "ev-docs",
+        "ev-infra"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-repo",
+      "kind": "repository_metadata",
+      "reference": "synthetic://fixtures/repository-metadata",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "summary": "Synthetic source metadata, not a live organization query."
+    },
+    {
+      "id": "ev-docs",
+      "kind": "repository_file",
+      "reference": "synthetic://fixtures/repository-docs",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "summary": "Synthetic repository command and deployment documentation."
+    },
+    {
+      "id": "ev-infra",
+      "kind": "infrastructure_live",
+      "reference": "synthetic://fixtures/cluster-inventory",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "summary": "Fixture representing a live-inventory response; no actual cluster was queried."
+    }
+  ],
+  "coverage": [
+    {
+      "scope_id": "source-main",
+      "status": "complete",
+      "pagination_complete": true,
+      "notes": "Synthetic one-repository fixture only."
+    },
+    {
+      "scope_id": "infra-main",
+      "status": "complete",
+      "pagination_complete": true,
+      "notes": "Synthetic one-workload fixture only."
+    }
+  ],
+  "readiness": [
+    {
+      "role": "principal",
+      "status": "ready",
+      "evidence_ids": [
+        "ev-repo",
+        "ev-docs"
+      ],
+      "blockers": []
+    },
+    {
+      "role": "engineer",
+      "status": "ready",
+      "evidence_ids": [
+        "ev-repo",
+        "ev-docs"
+      ],
+      "blockers": []
+    },
+    {
+      "role": "qa",
+      "status": "blocked",
+      "evidence_ids": [
+        "ev-docs"
+      ],
+      "blockers": [
+        "No verified staging test fixture or expected user-journey contract."
+      ]
+    },
+    {
+      "role": "sre",
+      "status": "blocked",
+      "evidence_ids": [
+        "ev-infra"
+      ],
+      "blockers": [
+        "No telemetry evidence or verified telemetry connection."
+      ]
+    }
+  ]
+}
