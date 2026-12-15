@@ -1,5 +1,7 @@
 # Agentic Engineering
 
+![Agentic Engineering: engineering judgment](docs/social-preview.png)
+
 **Turn capable AI agents into a team that owns an engineering ecosystem, not just a coding task.**
 
 A coding agent can implement a feature or fix a bug. A mature engineering team must also discover what needs attention, understand how its systems fit together, anticipate failures, research better designs, and verify that its changes actually improve the product. Agentic Engineering defines the instructions that connect those responsibilities.
