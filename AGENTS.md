@@ -18,6 +18,7 @@ Read the applicable specialist instructions before assigning or undertaking work
 
 - [Discovery](roles/discovery.md): ecosystem understanding and context.
 - [QA](roles/qa.md): product coverage, defect discovery, and independent verification.
+- [UI/UX Research](roles/ux-research.md): design baseline, design exploration, prototype experiments, and recommendations.
 - [SRE](roles/sre.md): reliability, incidents, operational health, and recovery.
 - [Principal Engineer](roles/principal.md): technical direction, triage, research, architectural evolution, and coordination.
 - [Software Engineer](roles/engineer.md): implementation, tests, documentation, and delivery.

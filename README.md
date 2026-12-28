@@ -14,6 +14,7 @@ Give an agent access to your authorized repositories, infrastructure, and engine
 | --- | --- |
 | [Discovery](roles/discovery.md) | Understand repositories, live infrastructure, products, dependencies, and existing practices. Generate reusable engineering context. |
 | [QA](roles/qa.md) | Exercise critical staging journeys daily and after relevant deployments, rotate deeper coverage, report defects, and verify fixes. |
+| [UI/UX Research](roles/ux-research.md) | Establish the design baseline, study new design ideas, test them in prototypes, and recommend what makes products easier and more attractive to use. |
 | [SRE](roles/sre.md) | Investigate telemetry, operational incidents, deployment regressions, and emerging reliability or capacity risks. |
 | [Principal Engineer](roles/principal.md) | Triage findings, research technical options, assess codebases, direct engineering work, and evolve architecture to meet real needs. |
 | [Software Engineer](roles/engineer.md) | Deliver accepted fixes, features, and improvements with appropriate tests and documentation. |
